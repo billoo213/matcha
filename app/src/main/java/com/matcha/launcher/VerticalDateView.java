@@ -11,10 +11,7 @@ import android.view.View;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- * Date verticale lue de bas en haut, collée à gauche.
- * "Lundi" (gras) | "1" (grand, serif) "décembre" (serif italique)
- */
+/** Date verticale lue de bas en haut, collée à gauche. */
 final class VerticalDateView extends View {
     private final Paint pDay = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pNum = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -49,6 +46,7 @@ final class VerticalDateView extends View {
         pTick.setStrokeWidth(U.dp(c, 2));
         pTick.setStrokeCap(Paint.Cap.ROUND);
     }
+
     void refresh() {
         Date now = new Date();
         String d = U.cap(new SimpleDateFormat("EEEE", U.LOCALE).format(now));
